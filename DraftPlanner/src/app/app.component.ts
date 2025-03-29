@@ -1,12 +1,21 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { PlayerInterface } from './users.interface';
+import { Players } from './data';
+import { CommonModule } from '@angular/common';
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
+  imports: [CdkDropListGroup, CdkDropList, CdkDrag, CommonModule]
 })
 export class AppComponent {
-  title = 'DraftPlanner';
+  name = 'DraftPlanner';
+  players : PlayerInterface[] = Players;
+  
+  drop(event: CdkDragDrop<PlayerInterface[]>): void {
+    console.log('drop')
+    moveItemInArray(event.container.data, event.previousIndex, event.currentIndex)
+  }
 }

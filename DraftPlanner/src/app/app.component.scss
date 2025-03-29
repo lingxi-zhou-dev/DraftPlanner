@@ -1,0 +1,70 @@
+.players-container {
+  padding: 20px 10px;
+  color: rgba(0, 0, 0, 0.87);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  cursor: move;
+  background: white;
+  font-size: 14px;
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
+.players-list {
+    display: flex;  /* Ensures child elements align in a row */
+    flex-direction: row;  /* Forces horizontal alignment */
+    flex-wrap: wrap;  /* Allows wrapping if elements don’t fit */
+    border: solid 1px #ccc;
+    min-height: 60px;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.player {
+    flex: 1 1 150px;  /* Equal width for each player */
+    min-width: 150px; /* Prevents shrinking too much */
+    max-width: 150px; /* Ensures consistency */
+    padding: 20px 10px;
+    border: 2px solid #ccc;  /* Add full border around each player */
+    border-bottom: solid 1px #ccc;
+    color: rgba(0, 0, 0, 0.87);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing:border-box;
+    cursor: move;
+    background: white;
+    font-size: 14px;
+}
+
+.user:last-child{
+    border: none; /* removes the border only from the last .user element */
+}
+
+.cdk-drag-preview{
+    box-sizing:border-box;
+    border-radius: 4px;
+    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-placeholder {
+    opacity:0; 
+}
+
+.cdk-drag-animating{
+    transition: transform 250ms cubic-bezier(0, 0, 0.2 ,1);
+}
+
+.users-list.cdk-drop-list-dragging .user:not(.cdk-drag-placeholder) {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+
+
+
