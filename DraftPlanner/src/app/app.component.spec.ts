@@ -17,7 +17,7 @@ describe('AppComponent', () => {
   it(`should have the 'DraftPlanner' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('DraftPlanner');
+    expect(app.name).toEqual('DraftPlanner');
   });
 
   it('should render title', () => {
