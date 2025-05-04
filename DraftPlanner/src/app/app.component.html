@@ -1,16 +1,21 @@
-<h1>Welcome to Draft Planner</h1>
+<main>
+  <h1>Draft Planner</h1>
+  <app-search></app-search>
+  <app-drag-and-drop></app-drag-and-drop>
+  <div cdkDropListGroup class="players-container">
+  
+      <!--drop zone for draggable items. -->
+      <div cdkDropList 
+          cdkDropListOrientation="horizontal"
+          [cdkDropListData]= "players" 
+          class="players-list" 
+          (cdkDropListDropped)="drop($event)"
+      >
+        <div *ngFor="let player of players" cdkDrag class="player">{{ player.name }}</div>
+  
+      </div>
+  </div>
+  
+  
 
-<div cdkDropListGroup class="players-container">
-
-    <!--drop zone for draggable items. -->
-    <div cdkDropList 
-        cdkDropListOrientation="horizontal"
-        [cdkDropListData]= "players" 
-        class="players-list" 
-        (cdkDropListDropped)="drop($event)"
-    >
-      <div *ngFor="let player of players" cdkDrag class="player">{{ player.name }}</div>
-
-    </div>
-</div>
-
+</main>
