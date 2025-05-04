@@ -1,0 +1,105 @@
+{"player":{
+    "player_name": "Tom Brady",
+    "position": "QB/RB/WR/TE/D/K",
+    "fantasy_stats_PPR": {
+        "ADP": 123,
+        "position_rank": 32,
+        "Average_FPTS": 16.50,
+        "Total_FPTS": 210
+    },
+    "fantasy_stats_half_ppr": {
+        "ADP": 123,
+        "position_rank": 32,
+        "Average_FPTS": 16.50,
+        "Total_FPTS": 210
+    },
+    "fantasy_stats_standard": {
+        "ADP": 123,
+        "position_rank": 32,
+        "Average_FPTS": 16.50,
+        "Total_FPTS": 210
+    },
+    "fantasy_stats_dynasty": {
+        "ADP": 123,
+        "position_rank": 32,
+        "Average_FPTS": 16.50,
+        "Total_FPTS": 210
+    },
+    "football_stats_2024": {
+        "current_team": "Bucs",
+        "age": 26,
+        "Passing_stats":{
+            "Total_Completions": 123,
+            "Total_Attempts": 123,
+            "Total_Pass_Yards": 1234,
+            "Total_Pass_TD": 22,
+            "Total_Int": 8,
+            "Average_Completions": 123,
+            "Average_Attempts": 18.5,
+            "Average_Pass_Yards": 120.2,
+            "Average_Pass_TD": 1.8,
+            "Average_Int": 0.75,
+            "total_sacks": 8,
+            "total_sack_yards": 65,
+            "average_sacks": 0.75,
+            "average_sack_yards": 8.1
+        },
+        "Receiving_stats": {
+            "Total_Targets": 123,
+            "Total_receptions": 123,
+            "Total_yards": 1234,
+            "Total_tds": 12,
+            "Average_YPT": 6.7,
+            "Average_YPC": 7.9,
+            "Average_Targets": 12,
+            "Average_receptions": 9,
+            "Average_yards": 19,
+            "Average_tds": 1.1
+        },
+        "Rushing_stats": {
+            "Total_Attempts": 123,
+            "Total_Yards": 1234,
+            "Total_Rush_TD": 12,
+            "Average_Attempts": 12,
+            "Average_Yards": 123,
+            "Average_YPC": 12,
+            "Average_Rush_TD": 1
+        },
+        "Defense_stats":{
+            "Total_points_allowed": 120,
+            "Total_sacks": 28,
+            "Total_fumble_recovery": 14,
+            "Total_forced_fumbles": 18,
+            "Total_int": 12,
+            "Total_td": 2,
+            "Total_saftey": 1,
+            "Total_blocked_kicks": 4,
+            "Total_yards_allowed": 2980,
+            "Average_points_allowed": 120,
+            "Average_sacks": 28,
+            "Average_fumble_recovery": 14,
+            "Average_forced_fumbles": 18,
+            "Average_int": 12,
+            "Average_td": 2,
+            "Average_saftey": 1,
+            "Average_blocked_kicks": 4,
+            "Average_yards_allowed": 2980
+        },
+        "Kicking_stats":{
+            "Total_FG_made": 123,
+            "Total_FG_attempt": 130,
+            "Total_FG_30-39": 10,
+            "Total_FG_40-49": 10,
+            "Total_FG_50+": 10,
+            "Total_XP_made": 123,
+            "Total_XP_attempt": 123
+        },
+        "Other_stats": {
+            "Total_fumbles": 6,
+            "Average_fumbles": 0.8,
+            "Total_fum_lost": 5,
+            "Average_fum_lost": 0.8            
+        }        
+    }
+}
+}
