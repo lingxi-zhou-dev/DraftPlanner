@@ -14,6 +14,6 @@ import { DraftOptions } from '../draft-options';
 export class DraftOptionsComponent {
 
   // input datatype draftOptions (the value of draftOptions will be passed in)
-  @Input() draftOptions!:DraftOptions;
-  
+  @Input() draftOption!:DraftOptions;
+
 }

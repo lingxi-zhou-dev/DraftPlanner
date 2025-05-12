@@ -1,6 +1,20 @@
-<p>____draft-options component starts____</p>
 <section class="athletes">
-    <h2 class="athlete-name">{{draftOptions.player.player_name}}</h2>
-    <p class="athlete-position">{{draftOptions.player.position}}</p>
-    <!-- Add the rest of the fields of DraftOptions data model here (everything else in the Json)-->
-</section>
+    <h2>{{ draftOption.player_name }}</h2>
+    <p>Position: {{ draftOption.position }}</p>
+    <p>Team: {{ draftOption.football_stats_2024.current_team }}</p>
+    <p>Age: {{ draftOption.football_stats_2024.age }}</p>
+  
+    <h3>Fantasy Stats</h3>
+    <p><strong>PPR:</strong> ADP {{ draftOption.fantasy_stats_PPR.ADP }}, Rank {{ draftOption.fantasy_stats_PPR.position_rank }}, Avg {{ draftOption.fantasy_stats_PPR.Average_FPTS }}, Total {{ draftOption.fantasy_stats_PPR.Total_FPTS }}</p>
+    <p><strong>Half-PPR:</strong> ADP {{ draftOption.fantasy_stats_half_ppr.ADP }}, Rank {{ draftOption.fantasy_stats_half_ppr.position_rank }}, Avg {{ draftOption.fantasy_stats_half_ppr.Average_FPTS }}, Total {{ draftOption.fantasy_stats_half_ppr.Total_FPTS }}</p>
+    <p><strong>Standard:</strong> ADP {{ draftOption.fantasy_stats_standard.ADP }}, Rank {{ draftOption.fantasy_stats_standard.position_rank }}, Avg {{ draftOption.fantasy_stats_standard.Average_FPTS }}, Total {{ draftOption.fantasy_stats_standard.Total_FPTS }}</p>
+    <p><strong>Dynasty:</strong> ADP {{ draftOption.fantasy_stats_dynasty.ADP }}, Rank {{ draftOption.fantasy_stats_dynasty.position_rank }}, Avg {{ draftOption.fantasy_stats_dynasty.Average_FPTS }}, Total {{ draftOption.fantasy_stats_dynasty.Total_FPTS }}</p>
+  
+    <h3>Stats</h3>
+    <p><strong>Passing Yards:</strong> {{ draftOption.football_stats_2024.Passing_stats.Total_Pass_Yards }}</p>
+    <p><strong>Receiving Yards:</strong> {{ draftOption.football_stats_2024.Receiving_stats.Total_yards }}</p>
+    <p><strong>Rushing Yards:</strong> {{ draftOption.football_stats_2024.Rushing_stats.Total_Yards }}</p>
+    <p><strong>Defense Sacks:</strong> {{ draftOption.football_stats_2024.Defense_stats.Total_sacks }}</p>
+    <p><strong>Kicking FG Made:</strong> {{ draftOption.football_stats_2024.Kicking_stats.Total_FG_made }}</p>
+    <p><strong>Fumbles:</strong> {{ draftOption.football_stats_2024.Other_stats.Total_fumbles }}</p>
+  </section>
