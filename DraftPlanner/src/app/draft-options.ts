@@ -1,7 +1,6 @@
 // draft-options.ts is used for building the data interface for the draft options
 
 export interface DraftOptions {
-    "player":{
         "player_name": string,
         "player_id": number,
         "position": string,
@@ -105,5 +104,4 @@ export interface DraftOptions {
                 "Average_fum_lost": number           
             }        
         }
-    }
     }

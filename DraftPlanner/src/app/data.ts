@@ -1,7 +1,8 @@
 // This list should ultimately be populated by an API
 // Sorted by positions
 
-export const Players = [{
+export const Players = [
+{
     id: 1,
     rank: 1,
     name: 'Lamar Jackson'
