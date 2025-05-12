@@ -7,8 +7,8 @@
 
 </section>
 <section class="results">
-    <app-draft-options>
-        
+    <app-draft-options *ngFor="let draftOption of draftOptionList" [draftOption="draftOption"]>
+
     </app-draft-options>
 </section>
 <section class="results"></section>
