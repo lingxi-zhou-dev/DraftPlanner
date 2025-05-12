@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { DraftOptionsComponent } from './draft-options.component';
 
 describe('DraftOptionsComponent', () => {
