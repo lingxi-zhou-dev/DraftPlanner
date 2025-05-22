@@ -1077,13 +1077,15 @@ export class SearchComponent {
    }
  
    filterByName(name: string): void {
-     const search = name.trim().toLowerCase();
-     if (!search) {
-       this.filteredDraftOptions = this.draftOptionList;
-     } else {
-       this.filteredDraftOptions = this.draftOptionList.filter(option =>
-         option.player_name.toLowerCase().includes(search)
-       );
-     }
-   }
+    console.log('Filtering by:', name);  // Debug line
+    const search = name.trim().toLowerCase();
+    if (!search) {
+      this.filteredDraftOptions = this.draftOptionList;
+    } else {
+      this.filteredDraftOptions = this.draftOptionList.filter(option =>
+        option.player_name.toLowerCase().includes(search)
+      );
+    }
+  }
+  
 }
