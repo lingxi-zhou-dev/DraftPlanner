@@ -10,6 +10,8 @@ import { DraftOptions } from '../../draft-options';
   styleUrl: './search.component.scss'
 })
 
+
+
 // add the data here
 export class SearchComponent {
 
@@ -1066,4 +1068,22 @@ export class SearchComponent {
       }
     }
   ]
+   // Filtered list to be used in the view
+   filteredDraftOptions: DraftOptions[] = [];
+
+   constructor() {
+     // Initially show all players
+     this.filteredDraftOptions = this.draftOptionList;
+   }
+ 
+   filterByName(name: string): void {
+     const search = name.trim().toLowerCase();
+     if (!search) {
+       this.filteredDraftOptions = this.draftOptionList;
+     } else {
+       this.filteredDraftOptions = this.draftOptionList.filter(option =>
+         option.player_name.toLowerCase().includes(search)
+       );
+     }
+   }
 }
