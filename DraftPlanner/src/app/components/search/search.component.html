@@ -1,13 +1,16 @@
 <p>search works!</p>
 <section>
     <form>
-        <input type="text" placeholder="Filter by Name" >
-        <button class="primary" type="button">Search</button>
+        <!-- search bar takes a nameInput -->
+        <input #nameInput type="text" placeholder="Filter by Name">
+        <!-- search button bind to a filterByName function -->
+        <button class="primary" type="button" (click)="filterByName(nameInput.value)">Search</button>
     </form>
 
 </section>
 <section class="results">
-    <app-draft-options *ngFor="let draftOption of draftOptionList" [draftOption]="draftOption">
+    <app-draft-options 
+      *ngFor="let draftOption of filteredDraftOptions" 
+      [draftOption]="draftOption">
     </app-draft-options>
 </section>
-<section class="results"></section>
