@@ -1071,10 +1071,12 @@ export class SearchComponent {
    // Filtered list to be used in the view
    filteredDraftOptions: DraftOptions[] = [];
 
+
+   //It's a special method automatically called when the class is instantiated. 
    constructor() {
-     // Initially show all players
-     this.filteredDraftOptions = this.draftOptionList;
+     // Initially show no player
    }
+
  
    filterByName(name: string): void {
     console.log('Filtering by:', name);  // Debug line
