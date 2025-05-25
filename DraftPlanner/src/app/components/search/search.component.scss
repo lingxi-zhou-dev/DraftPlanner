@@ -1,0 +1,29 @@
+.search-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%; // optional if inside a full-height layout
+  
+    .search-bar input{
+        width: 20vw;
+        box-sizing: border-box;
+        padding: 0; // remove default spacing if any
+    }
+    .search-bar button{
+        width: 5vw;
+        box-sizing: border-box;
+        padding: 0; // remove default spacing if any
+    }
+
+    .search-results {
+        height: 60vh; /* vh -> percentage of screen height */
+        width: 25vw;
+        overflow-y: auto; /* enables scrolling inside this box */
+        border: 1px solid rgb(17, 16, 17);
+        border-radius: 1px; /* optional: rounded corners */
+        padding: 1rem;
+        background-color: #f8f8f8;
+        box-sizing: border-box; /* ensures padding doesn't increase size */
+      }
+      
+}
+  
