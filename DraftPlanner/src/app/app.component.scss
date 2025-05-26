@@ -65,6 +65,17 @@
     transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
   }
 
+  .project-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    color: rgb(246, 102, 179);           /* strong sporty red */
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-style: normal;       /* keep it straight or try italic for speed */
+  }
+  
+
 
 
 

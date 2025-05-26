@@ -1,0 +1,23 @@
+.athletes {
+    font-family: 'Arial', sans-serif; /* Change to any web-safe or custom font */
+    font-size: 16px;                  /* Optional: adjust base font size */
+    color: #333;                      /* Optional: adjust text color */
+}
+
+.athletes p {
+  margin: 5px 0;  /* Smaller vertical margins */
+}
+
+.athletes h2
+ {
+    display: inline-block;
+    background-color: #e0f7fa;    /* Light teal background */
+    color: #333;               /* text */
+    padding: 8px 8px;
+    border-radius: 999px;         /* Makes it a pill/bubble */
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    margin: 10px auto;
+
+ }

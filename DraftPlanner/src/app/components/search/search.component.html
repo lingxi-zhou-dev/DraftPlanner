@@ -1,13 +1,15 @@
 <section class="search-panel">
+    <div class="search-title">
+        <h3>Player Library</h3>
+    </div>
     <div class="search-bar">
         <input #nameInput type="text" placeholder="Filter by Name">
         <button class="primary" type="button" (click)="filterByName(nameInput.value)">Search</button>
     </div>
     
     <div class="search-results">
-        <app-draft-options 
-        *ngFor="let draftOption of filteredDraftOptions" 
-        [draftOption]="draftOption">
-        </app-draft-options>
-    </div>
+        <div class="result" *ngFor="let draftOption of filteredDraftOptions">
+          <app-draft-options [draftOption]="draftOption"></app-draft-options>
+        </div>
+    </div>   
 </section>
