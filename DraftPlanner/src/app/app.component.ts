@@ -14,11 +14,5 @@ import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, moveItemInArray } 
             ]
 })
 export class AppComponent {
-  name = 'DraftPlanner';
-  players : PlayerInterface[] = Players;
   
-  drop(event: CdkDragDrop<PlayerInterface[]>): void {
-    console.log('drop')
-    moveItemInArray(event.container.data, event.previousIndex, event.currentIndex)
-  }
 }

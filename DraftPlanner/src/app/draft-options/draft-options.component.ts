@@ -1,7 +1,7 @@
 // Data related imports
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DraftOptions } from '../draft-options';
+import { DraftOptionsInterface } from '../draft-options.interface';
 
 
 @Component({
@@ -14,6 +14,6 @@ import { DraftOptions } from '../draft-options';
 export class DraftOptionsComponent {
 
   // input datatype draftOptions (the value of draftOptions will be passed in)
-  @Input() draftOption!:DraftOptions;
+  @Input() draftOption!:DraftOptionsInterface;
 
 }

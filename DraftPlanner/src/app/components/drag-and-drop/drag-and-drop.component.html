@@ -1,1 +1,13 @@
+<div cdkDropListGroup class="picks-container">
+  
+    <!--drop zone for draggable items. -->
+    <div cdkDropList 
+        cdkDropListOrientation="horizontal"
+        [cdkDropListData]= "DraftPicks" 
+        class="pick-list" 
+        (cdkDropListDropped)="drop($event)"
+    >
+      <div *ngFor="let pick of DraftPicks" cdkDrag class="pick">{{ pick.player_name }}</div>
 
+    </div>
+</div>
