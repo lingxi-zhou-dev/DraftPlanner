@@ -7,7 +7,9 @@
         class="pick-list" 
         (cdkDropListDropped)="drop($event)"
     >
-      <div *ngFor="let pick of DraftPicks" cdkDrag class="pick">{{ pick.player_name }}</div>
+      <div *ngFor="let pick of DraftPicks" cdkDrag class="pick">{{ pick.player_name }}
+        <button class="trash-btn" (click)="removeToBackup(pick)">🗑️</button>
+      </div>
 
     </div>
 </div>

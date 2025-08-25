@@ -15,8 +15,10 @@
     }
 
     .search-results {
+        flex: 2;              // takes 2/3 of the width
+        max-width: 600px;     // optional max width
         height: 60vh; /* vh -> percentage of screen height */
-        width: 25vw;
+        width: 75vw;
         overflow-y: auto; /* enables scrolling inside this box */
         border: 1px solid rgb(17, 16, 17);
         border-radius: 1px; /* optional: rounded corners */
@@ -37,6 +39,30 @@
         font-size: 16px;                  /* Optional: adjust base font size */
         color: #333;
         text-align: center;
+    }
+
+    .results-backup-container {
+        display: flex;        // side by side layout
+        gap: 20px;            // space between search results and backup
+        align-items: flex-start; // top-align both columns
+    }
+
+    .backup-wrapper {
+        flex: 1;             // takes 1/3 of width
+        min-width: 200px;    // optional minimum
+        max-width: 300px;    // limit the maximum width
+      }
+      
+    .backup-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     }
       
       
