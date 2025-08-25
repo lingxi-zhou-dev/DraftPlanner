@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DraftOptionsComponent } from '../../draft-options/draft-options.component';
+import { DraftOptionsComponent } from '../draft-options/draft-options.component';
 import { DraftOptionsInterface } from '../../draft-options.interface';
 import { PlayerStats } from '../../draft-options-data';
+import { updateDragAndDropListService } from '../../services/updateDragAndDropList.service';
 
 @Component({
   selector: 'app-search',
@@ -21,9 +22,14 @@ export class SearchComponent {
    // Filtered list to be used in the view
    filteredDraftOptions: DraftOptionsInterface[] = [];
 
+   // Adding chosen player to a list 
+   selectedOptions: DraftOptionsInterface[] = [];
+
+   DraftPicks: DraftOptionsInterface[] = [];
 
    //It's a special method automatically called when the class is instantiated. 
-   constructor() {
+   // subscribe to the updateDragAndDropListService 
+   constructor(private updateDragAndDropListService: updateDragAndDropListService) {
      // Initially show no player
    }
 
@@ -38,6 +44,22 @@ export class SearchComponent {
         option.player_name.toLowerCase().includes(search)
       );
     }
+  }
+
+  addOption(option: DraftOptionsInterface): void {
+    if (!this.selectedOptions.includes(option)) {
+      this.selectedOptions.push(option);
+      this.updateDragAndDropListService.addPick(option);   // sync to service
+    }
+  }
+  
+  removeOption(option: DraftOptionsInterface): void {
+    this.selectedOptions = this.selectedOptions.filter(o => o !== option);
+    this.updateDragAndDropListService.removePick(option); // sync to service
+  }
+
+  isSelected(option: DraftOptionsInterface): boolean {
+    return this.selectedOptions.includes(option);
   }
   
 }
