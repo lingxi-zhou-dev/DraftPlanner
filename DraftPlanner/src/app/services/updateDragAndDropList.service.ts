@@ -22,9 +22,11 @@ export class updateDragAndDropListService {
         }
     }
 
-    removePick(pick: DraftOptionsInterface) {
-        this.picksSource.next(this.picksSource.value.filter(p => p !== pick));
-    }
+    removePick(playerId: number) {
+        this.picksSource.next(
+          this.picksSource.value.filter(p => p.player_id !== playerId)
+        );
+      }      
     
     reorderPicks(newOrder: DraftOptionsInterface[]) {
         this.picksSource.next([...newOrder]);

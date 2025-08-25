@@ -23,7 +23,7 @@ export class DraftOptionsComponent {
   }
 
   removePick(): void {
-    this.draftService.removePick(this.draftOption);
+    this.draftService.removePick(this.draftOption.player_id);
   }
 }
 

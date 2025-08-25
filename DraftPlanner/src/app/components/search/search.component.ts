@@ -7,59 +7,41 @@ import { updateDragAndDropListService } from '../../services/updateDragAndDropLi
 
 @Component({
   selector: 'app-search',
+  standalone: true,
   imports: [CommonModule, DraftOptionsComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })
-
-
-
-// add the data here
 export class SearchComponent {
+  draftOptionList: DraftOptionsInterface[] = PlayerStats;
+  filteredDraftOptions: DraftOptionsInterface[] = [];
+  currentPicks: DraftOptionsInterface[] = [];
 
-  // Can copy the data in the [ ], based on the data specified in the draft-options.ts file
-  draftOptionList: DraftOptionsInterface[]= PlayerStats
-   // Filtered list to be used in the view
-   filteredDraftOptions: DraftOptionsInterface[] = [];
+  constructor(private draftService: updateDragAndDropListService) {
+    // subscribe so we always know which players are selected
+    this.draftService.picks$.subscribe(picks => {
+      this.currentPicks = picks;
+    });
+  }
 
-   // Adding chosen player to a list 
-   selectedOptions: DraftOptionsInterface[] = [];
-
-   DraftPicks: DraftOptionsInterface[] = [];
-
-   //It's a special method automatically called when the class is instantiated. 
-   // subscribe to the updateDragAndDropListService 
-   constructor(private updateDragAndDropListService: updateDragAndDropListService) {
-     // Initially show no player
-   }
-
- 
-   filterByName(name: string): void {
-    console.log('Filtering by:', name);  // Debug line
+  filterByName(name: string): void {
     const search = name.trim().toLowerCase();
-    if (!search) {
-      this.filteredDraftOptions = this.draftOptionList;
-    } else {
-      this.filteredDraftOptions = this.draftOptionList.filter(option =>
-        option.player_name.toLowerCase().includes(search)
-      );
-    }
+    this.filteredDraftOptions = !search
+      ? this.draftOptionList
+      : this.draftOptionList.filter(option =>
+          option.player_name.toLowerCase().includes(search)
+        );
   }
 
   addOption(option: DraftOptionsInterface): void {
-    if (!this.selectedOptions.includes(option)) {
-      this.selectedOptions.push(option);
-      this.updateDragAndDropListService.addPick(option);   // sync to service
-    }
-  }
-  
-  removeOption(option: DraftOptionsInterface): void {
-    this.selectedOptions = this.selectedOptions.filter(o => o !== option);
-    this.updateDragAndDropListService.removePick(option); // sync to service
+    this.draftService.addPick(option);
   }
 
-  isSelected(option: DraftOptionsInterface): boolean {
-    return this.selectedOptions.includes(option);
+  removeOption(option: DraftOptionsInterface): void {
+    this.draftService.removePick(option.player_id);
   }
-  
+  // ✅ Add this method
+  isSelected(option: DraftOptionsInterface): boolean {
+    return this.currentPicks.some(p => p.player_id === option.player_id);
+  }
 }
