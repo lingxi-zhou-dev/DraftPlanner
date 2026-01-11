@@ -4,27 +4,37 @@
   </div>
 
   <div class="search-bar">
-    <input #nameInput type="text" placeholder="Filter by Name" (keydown.enter)="filterByName(nameInput.value)">
-    <button class="primary" type="button" (click)="filterByName(nameInput.value)">Search</button>
+    <input #nameInput type="text" placeholder="Filter by Name" (keydown.enter)="filterByName(nameInput.value)" [disabled]="isLoading">
+    <button class="primary" type="button" (click)="filterByName(nameInput.value)" [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Search' }}
+    </button>
+    <button class="refresh" type="button" (click)="refreshPlayerData()" [disabled]="isLoading" title="Refresh rankings from Sleeper API">
+      {{ isLoading ? '⟳ Refreshing...' : '⟳ Refresh' }}
+    </button>
   </div>
 
   <div class="search-results">
-    <div class="result" *ngFor="let draftOption of filteredDraftOptions">
-      <div class="option-actions">
-        <button 
-          *ngIf="!isSelected(draftOption)" 
-          class="add-btn" 
-          (click)="addOption(draftOption)">
-          ➕ Add
-        </button>
-        <button 
-          *ngIf="isSelected(draftOption)" 
-          class="remove-btn" 
-          (click)="removeOption(draftOption)">
-          ➖ Remove
-        </button>
-      </div>
-      <app-draft-options [draftOption]="draftOption"></app-draft-options>
+    <div *ngIf="isLoading" class="loading-message">
+      <p>Loading player data...</p>
     </div>
+    <cdk-virtual-scroll-viewport [itemSize]="120" class="scroll-viewport" *ngIf="!isLoading && filteredDraftOptions.length > 0">
+      <div class="result" *cdkVirtualFor="let draftOption of filteredDraftOptions; trackBy: trackByPlayerId">
+        <div class="option-actions">
+          <button 
+            *ngIf="!isSelected(draftOption)" 
+            class="add-btn" 
+            (click)="addOption(draftOption)">
+            ➕ Add
+          </button>
+          <button 
+            *ngIf="isSelected(draftOption)" 
+            class="remove-btn" 
+            (click)="removeOption(draftOption)">
+            ➖ Remove
+          </button>
+        </div>
+        <app-draft-options [draftOption]="draftOption"></app-draft-options>
+      </div>
+    </cdk-virtual-scroll-viewport>
   </div>
 </section>
