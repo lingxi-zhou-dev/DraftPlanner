@@ -44,3 +44,4 @@ TypeScript
 Angular
 
 HTML, CSS, and modern frontend practices
+<img width="1470" height="836" alt="01112026" src="https://github.com/user-attachments/assets/0303e9df-4b12-4907-ad21-4c2cfb2534c6" />
