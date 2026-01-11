@@ -4,11 +4,11 @@ import { DraftOptionsComponent } from '../draft-options/draft-options.component'
 import { DraftOptionsInterface } from '../../draft-options.interface';
 import { PlayerStats } from '../../draft-options-data';
 import { updateDragAndDropListService } from '../../services/updateDragAndDropList.service';
-import { BackupComponent } from '../backup/backup.component';
+
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [CommonModule, DraftOptionsComponent, BackupComponent],
+  imports: [CommonModule, DraftOptionsComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })

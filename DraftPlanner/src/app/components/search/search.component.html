@@ -8,30 +8,23 @@
     <button class="primary" type="button" (click)="filterByName(nameInput.value)">Search</button>
   </div>
 
-  <!-- Flex container for results + backup -->
-  <div class="results-backup-container">
-    <div class="search-results">
-      <div class="result" *ngFor="let draftOption of filteredDraftOptions">
-        <div class="option-actions">
-          <button 
-            *ngIf="!isSelected(draftOption)" 
-            class="add-btn" 
-            (click)="addOption(draftOption)">
-            ➕ Add
-          </button>
-          <button 
-            *ngIf="isSelected(draftOption)" 
-            class="remove-btn" 
-            (click)="removeOption(draftOption)">
-            ➖ Remove
-          </button>
-        </div>
-        <app-draft-options [draftOption]="draftOption"></app-draft-options>
+  <div class="search-results">
+    <div class="result" *ngFor="let draftOption of filteredDraftOptions">
+      <div class="option-actions">
+        <button 
+          *ngIf="!isSelected(draftOption)" 
+          class="add-btn" 
+          (click)="addOption(draftOption)">
+          ➕ Add
+        </button>
+        <button 
+          *ngIf="isSelected(draftOption)" 
+          class="remove-btn" 
+          (click)="removeOption(draftOption)">
+          ➖ Remove
+        </button>
       </div>
-    </div>
-
-    <div class="backup-wrapper">
-      <app-backup></app-backup>
+      <app-draft-options [draftOption]="draftOption"></app-draft-options>
     </div>
   </div>
 </section>

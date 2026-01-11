@@ -1,70 +1,107 @@
 .search-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+
+  .search-title {
+    background-color: #102E50;
+    color: #F5C45E;
+    padding: 15px;
+    margin: 0;
+    border-bottom: 3px solid #E78B48;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Oswald', sans-serif;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  .search-bar {
     display: flex;
-    flex-direction: column;
-    height: 100%; // optional if inside a full-height layout
-  
-    .search-bar input{
-        width: 20vw;
-        box-sizing: border-box;
-        padding: 0; // remove default spacing if any
-    }
-    .search-bar button{
-        width: 5vw;
-        box-sizing: border-box;
-        padding: 0; // remove default spacing if any
-    }
-
-    .search-results {
-        flex: 2;              // takes 2/3 of the width
-        max-width: 600px;     // optional max width
-        height: 60vh; /* vh -> percentage of screen height */
-        width: 75vw;
-        overflow-y: auto; /* enables scrolling inside this box */
-        border: 1px solid rgb(17, 16, 17);
-        border-radius: 1px; /* optional: rounded corners */
-        padding: 1rem;
-        background-color: #f8f8f8;
-        box-sizing: border-box; /* ensures padding doesn't increase size */
-      }
-    .result {
-        border: 1px solid #ccc; /* Light gray border */
-        padding: 10px;           /* Space inside the border */
-        margin-bottom: 10px;     /* Space between results */
-        border-radius: 4px;      /* Optional: rounded corners */
-    }
-
-    .search-title {
-        width: 25vw;
-        font-family: 'Arial', sans-serif; /* Change to any web-safe or custom font */
-        font-size: 16px;                  /* Optional: adjust base font size */
-        color: #333;
-        text-align: center;
-    }
-
-    .results-backup-container {
-        display: flex;        // side by side layout
-        gap: 20px;            // space between search results and backup
-        align-items: flex-start; // top-align both columns
-    }
-
-    .backup-wrapper {
-        flex: 1;             // takes 1/3 of width
-        min-width: 200px;    // optional minimum
-        max-width: 300px;    // limit the maximum width
-      }
-      
-    .backup-list {
-    max-height: 60vh;
-    overflow-y: auto;
-    padding: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background-color: #f4f4f4;
-    display: flex;
-    flex-direction: column;
     gap: 10px;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+    align-items: center;
+    flex-wrap: wrap;
+
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 2px solid #102E50;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: #E78B48;
+        box-shadow: 0 0 0 3px rgba(231, 139, 72, 0.1);
+      }
     }
-      
-      
+
+    button {
+      padding: 10px 20px;
+      background-color: #E78B48;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: #BE3D2A;
+      }
+    }
+  }
+
+  .search-results {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    border: none;
+    border-radius: 0;
+    padding: 10px;
+    background-color: #fff;
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #E78B48;
+      border-radius: 10px;
+
+      &:hover {
+        background: #BE3D2A;
+      }
+    }
+  }
+
+  .result {
+    border: 1px solid #E78B48;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(224, 61, 42, 0.2);
+    }
+  }
 }
   

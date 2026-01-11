@@ -3,15 +3,13 @@ import { CommonModule } from '@angular/common';
 import { DraftOptionsInterface } from '../../draft-options.interface';
 import { DragDropModule, CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { updateDragAndDropListService } from '../../services/updateDragAndDropList.service';
-import { BackupComponent } from '../backup/backup.component';
 
 @Component({
   selector: 'app-drag-and-drop',
   standalone: true,
   imports: [
     CommonModule,
-    DragDropModule,
-    BackupComponent
+    DragDropModule
   ],
   templateUrl: './drag-and-drop.component.html',
   styleUrls: ['./drag-and-drop.component.scss']
