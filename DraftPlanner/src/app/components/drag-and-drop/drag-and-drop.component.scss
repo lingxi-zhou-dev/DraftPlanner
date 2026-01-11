@@ -1,82 +1,108 @@
 .picks-container {
-    padding: 20px 10px;
-    color: rgba(0, 0, 0, 0.87);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    box-sizing: border-box;
-    cursor: move;
-    background: white;
-    font-size: 14px;
-    flex-grow: 1;
-    flex-basis: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+.pick-list-header {
+  background-color: #102E50;
+  color: #F5C45E;
+  padding: 15px;
+  margin: 0;
+  border-bottom: 3px solid #E78B48;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: 'Oswald', sans-serif;
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  overflow: auto;
+  padding: 15px;
+  gap: 10px;
+  flex: 1;
+  align-content: flex-start;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
   }
-  
-  .pick-list {
-      display: flex;  /* Ensures child elements align in a row */
-      flex-direction: row;  /* Forces horizontal alignment */
-      flex-wrap: wrap;  /* Allows wrapping if elements don’t fit */
-      border: solid 1px #ccc;
-      min-height: 60px;
-      background: white;
-      border-radius: 4px;
-      overflow: hidden;
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
   }
-  
-  .pick {
-      flex: 1 1 150px;  /* Equal width for each player */
-      min-width: 150px; /* Prevents shrinking too much */
-      max-width: 150px; /* Ensures consistency */
-      padding: 20px 10px;
-      border: 2px solid #ccc;  /* Add full border around each player */
-      border-bottom: solid 1px #ccc;
-      color: rgba(0, 0, 0, 0.87);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      box-sizing:border-box;
-      cursor: move;
-      background: white;
-      font-size: 14px;
-  }
-  
-  .user:last-child{
-      border: none; /* removes the border only from the last .user element */
-  }
-  
-  .cdk-drag-preview{
-      box-sizing:border-box;
-      border-radius: 4px;
-      box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 2),
-      0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
-  }
-  
-  .cdk-drag-placeholder {
-      opacity:0; 
-  }
-  
-  .cdk-drag-animating{
-      transition: transform 250ms cubic-bezier(0, 0, 0.2 ,1);
-  }
-  
-  .users-list.cdk-drop-list-dragging .user:not(.cdk-drag-placeholder) {
-      transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+
+  &::-webkit-scrollbar-thumb {
+    background: #E78B48;
+    border-radius: 10px;
+
+    &:hover {
+      background: #BE3D2A;
     }
-  
-    .project-title {
-      font-family: 'Oswald', sans-serif;
-      font-size: 3rem;
-      color: rgb(246, 102, 179);           /* strong sporty red */
-      text-align: center;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-style: normal;       /* keep it straight or try italic for speed */
-    }
-    
-  
-  
-  
-  
-  
+  }
+}
+
+.pick {
+  flex: 0 1 calc(33.333% - 10px);
+  min-width: 150px;
+  padding: 15px;
+  border: 2px solid #E78B48;
+  border-radius: 6px;
+  color: #102E50;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  cursor: move;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #BE3D2A;
+    box-shadow: 0 4px 12px rgba(190, 61, 42, 0.2);
+  }
+}
+
+.trash-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+}
+
+.cdk-drag-preview{
+  box-sizing: border-box;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.4;
+  border: 2px dashed #E78B48;
+}
+
+.cdk-drag-animating{
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.pick-list.cdk-drop-list-dragging .pick:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

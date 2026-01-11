@@ -1,17 +1,14 @@
 import { Component } from '@angular/core';
 import { DragAndDropComponent } from './components/drag-and-drop/drag-and-drop.component';
 import { SearchComponent } from './components/search/search.component';
-import { PlayerInterface } from './players.interface';
-import { Players } from './data';
+import { BackupComponent } from './components/backup/backup.component';
 import { CommonModule } from '@angular/common';
-import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  imports: [CdkDropListGroup, CdkDropList, CdkDrag, CommonModule, DragAndDropComponent, SearchComponent
-            ]
+  imports: [CommonModule, DragAndDropComponent, SearchComponent, BackupComponent]
 })
 export class AppComponent {
   
