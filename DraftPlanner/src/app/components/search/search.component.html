@@ -4,13 +4,26 @@
   </div>
 
   <div class="search-bar">
-    <input #nameInput type="text" placeholder="Filter by Name" (keydown.enter)="filterByName(nameInput.value)" [disabled]="isLoading">
-    <button class="primary" type="button" (click)="filterByName(nameInput.value)" [disabled]="isLoading">
-      {{ isLoading ? 'Loading...' : 'Search' }}
-    </button>
-    <button class="refresh" type="button" (click)="refreshPlayerData()" [disabled]="isLoading" title="Refresh rankings from Sleeper API">
-      {{ isLoading ? '⟳ Refreshing...' : '⟳ Refresh' }}
-    </button>
+    <div class="search-row-1">
+      <input #nameInput type="text" placeholder="Filter by Name" (keydown.enter)="filterByName(nameInput.value)" [disabled]="isLoading">
+      <button class="primary" type="button" (click)="filterByName(nameInput.value)" [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Search' }}
+      </button>
+      <button class="refresh" type="button" (click)="refreshPlayerData()" [disabled]="isLoading" title="Refresh rankings from Sleeper API">
+        {{ isLoading ? '⟳ Refreshing...' : '⟳ Refresh' }}
+      </button>
+    </div>
+    <div class="search-row-2">
+      <select class="position-filter" [(ngModel)]="selectedPosition" (change)="filterByPosition(selectedPosition)" [disabled]="isLoading">
+        <option value="">All Positions</option>
+        <option value="QB">QB</option>
+        <option value="RB">RB</option>
+        <option value="WR">WR</option>
+        <option value="TE">TE</option>
+        <option value="K">K</option>
+        <option value="DEF">DEF</option>
+      </select>
+    </div>
   </div>
 
   <div class="search-results">

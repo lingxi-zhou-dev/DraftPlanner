@@ -2,13 +2,12 @@
     <h2>{{ draftOption.player_name }}</h2>
     <p>Position: {{ draftOption.position }}</p>
     <p>Team: {{ draftOption.football_stats_2024.current_team }}</p>
-    <p>Age: {{ draftOption.football_stats_2024.age }}</p>
   
     <h3>Fantasy Stats</h3>
-    <p><strong>PPR:</strong> ADP {{ draftOption.fantasy_stats_PPR.ADP }}, Rank {{ draftOption.fantasy_stats_PPR.position_rank }}, Avg {{ draftOption.fantasy_stats_PPR.Average_FPTS }}, Total {{ draftOption.fantasy_stats_PPR.Total_FPTS }}</p>
-    <p><strong>Half-PPR:</strong> ADP {{ draftOption.fantasy_stats_half_ppr.ADP }}, Rank {{ draftOption.fantasy_stats_half_ppr.position_rank }}, Avg {{ draftOption.fantasy_stats_half_ppr.Average_FPTS }}, Total {{ draftOption.fantasy_stats_half_ppr.Total_FPTS }}</p>
-    <p><strong>Standard:</strong> ADP {{ draftOption.fantasy_stats_standard.ADP }}, Rank {{ draftOption.fantasy_stats_standard.position_rank }}, Avg {{ draftOption.fantasy_stats_standard.Average_FPTS }}, Total {{ draftOption.fantasy_stats_standard.Total_FPTS }}</p>
-    <p><strong>Dynasty:</strong> ADP {{ draftOption.fantasy_stats_dynasty.ADP }}, Rank {{ draftOption.fantasy_stats_dynasty.position_rank }}, Avg {{ draftOption.fantasy_stats_dynasty.Average_FPTS }}, Total {{ draftOption.fantasy_stats_dynasty.Total_FPTS }}</p>
+    <p><strong>PPR:</strong> Rank {{ draftOption.fantasy_stats_PPR.position_rank }}, Avg {{ draftOption.fantasy_stats_PPR.Average_FPTS }}, Total {{ draftOption.fantasy_stats_PPR.Total_FPTS }}</p>
+    <p><strong>Half-PPR:</strong> Rank {{ draftOption.fantasy_stats_half_ppr.position_rank }}, Avg {{ draftOption.fantasy_stats_half_ppr.Average_FPTS }}, Total {{ draftOption.fantasy_stats_half_ppr.Total_FPTS }}</p>
+    <p><strong>Standard:</strong> Rank {{ draftOption.fantasy_stats_standard.position_rank }}, Avg {{ draftOption.fantasy_stats_standard.Average_FPTS }}, Total {{ draftOption.fantasy_stats_standard.Total_FPTS }}</p>
+    <p><strong>Dynasty:</strong> Rank {{ draftOption.fantasy_stats_dynasty.position_rank }}, Avg {{ draftOption.fantasy_stats_dynasty.Average_FPTS }}, Total {{ draftOption.fantasy_stats_dynasty.Total_FPTS }}</p>
   
     <h3>Stats</h3>
     <p><strong>Passing Yards:</strong> {{ draftOption.football_stats_2024.Passing_stats.Total_Pass_Yards }}</p>
