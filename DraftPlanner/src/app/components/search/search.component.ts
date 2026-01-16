@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef, PLATFORM_ID, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { DraftOptionsComponent } from '../draft-options/draft-options.component';
 import { DraftOptionsInterface } from '../../draft-options.interface';
@@ -10,7 +11,7 @@ import { DataLoaderService } from '../../services/data-loader.service';
 @Component({
   selector: 'app-search',
   standalone: true,
-  imports: [CommonModule, ScrollingModule, DraftOptionsComponent],
+  imports: [CommonModule, FormsModule, ScrollingModule, DraftOptionsComponent],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -19,6 +20,8 @@ export class SearchComponent implements OnInit {
   draftOptionList: DraftOptionsInterface[] = [];
   filteredDraftOptions: DraftOptionsInterface[] = [];
   currentPicks: DraftOptionsInterface[] = [];
+  selectedPosition: string = '';
+  selectedName: string = '';
   isLoading = true;
 
   constructor(
@@ -76,12 +79,32 @@ export class SearchComponent implements OnInit {
   }
 
   filterByName(name: string): void {
-    const search = name.trim().toLowerCase();
-    this.filteredDraftOptions = !search
-      ? this.draftOptionList
-      : this.draftOptionList.filter(option =>
-          option.player_name.toLowerCase().includes(search)
-        );
+    this.selectedName = name;
+    this.applyFilters();
+  }
+
+  filterByPosition(position: string): void {
+    this.selectedPosition = position;
+    this.applyFilters();
+  }
+
+  private applyFilters(): void {
+    let filtered = this.draftOptionList;
+
+    // Apply position filter
+    if (this.selectedPosition) {
+      filtered = filtered.filter(option => option.position === this.selectedPosition);
+    }
+
+    // Apply name filter
+    const search = this.selectedName.trim().toLowerCase();
+    if (search) {
+      filtered = filtered.filter(option =>
+        option.player_name.toLowerCase().includes(search)
+      );
+    }
+
+    this.filteredDraftOptions = filtered;
     this.cdr.markForCheck();
   }
 
