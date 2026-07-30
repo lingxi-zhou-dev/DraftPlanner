@@ -9,7 +9,7 @@
       <button class="primary" type="button" (click)="filterByName(nameInput.value)" [disabled]="isLoading">
         {{ isLoading ? 'Loading...' : 'Search' }}
       </button>
-      <button class="refresh" type="button" (click)="refreshPlayerData()" [disabled]="isLoading" title="Refresh rankings from Sleeper API">
+      <button class="refresh" type="button" (click)="refreshPlayerData()" [disabled]="isLoading" title="Reload player data from generated dataset">
         {{ isLoading ? '⟳ Refreshing...' : '⟳ Refresh' }}
       </button>
     </div>
