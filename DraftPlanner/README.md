@@ -2,16 +2,22 @@
 
 This project uses Angular CLI
 
-## How Player Data Works
+## Real Data Workflow
 
-### Data Source
-DraftPlanner uses the **Sleeper API** to fetch real-time NFL player data and ADP (Average Draft Position) rankings. You get access to ~1,200 current NFL players with up-to-date 2024 statistics.
+### Primary Source
+DraftPlanner now uses a generated JSON dataset at public/assets/data/players-live.json.
+The dataset is produced by a Python script that pulls real NFL data from nfl_data_py.
 
-### When Does It Update?
-- **On App Load**: All player data is fetched and cached when you open the app
-- **Manual Refresh**: Click the **Refresh** button to get the latest ADP rankings and stats during your draft
-- **No Limits**: Refresh as many times as you want—Sleeper's free API has no rate limits
+### Regenerate Player Data
+- First time only, set up the local Python environment:
+  npm run data:setup
+- Every time you want fresh data, run:
+  npm run data:refresh
 
-### If the API is not available
-The app automatically falls back to local **CSV data** (2024 season stats) so you can still draft. Click Refresh when the API is back online to sync fresh rankings.
+The refresh command will also bootstrap the local Python environment if it has not been set up yet.
+
+This writes fresh player data that the Angular app loads on startup.
+
+### Runtime Fallback
+If players-live.json is missing or fails to load, the app automatically falls back to the local CSV snapshots in public/assets/data.
 

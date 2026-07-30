@@ -46,16 +46,8 @@ export class SearchComponent implements OnInit {
 
   private loadPlayerData(): void {
     this.isLoading = true;
-    // CHOOSE YOUR DATA SOURCE:
-    // 1. Sleeper API (ACTIVE) - Live, all ~1,200 players, free, no rate limits
-    //this.dataLoaderService.loadAllPlayerDataFromSleeper().subscribe({
-    
-    // 2. Static CSV (BACKUP) - Local offline data, 300 players, stale but reliable
-     this.dataLoaderService.loadAllPlayerData().subscribe({
-    
-    // 3. Tank01 API (LIMITED) - Sample of 8 players only, rate limited
-    // this.dataLoaderService.loadAllPlayerDataFromAPI().subscribe({
-    
+    // Primary source: generated JSON from nfl_data_py. Fallback: local CSV snapshots.
+    this.dataLoaderService.loadAllPlayerData().subscribe({
       next: (data) => {
         this.draftOptionList = data;
         this.filteredDraftOptions = data;
