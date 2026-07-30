@@ -1,49 +1,66 @@
 # Draft Planner
 
-Draft Planner is an Angular and TypeScript-based application designed for Fantasy Football enthusiasts to efficiently plan and organize their drafts. The app provides a user-friendly interface to manage players and draft selections in a structured way.
+Draft Planner is a fantasy football draft planning app built with Angular and TypeScript. It helps users organize player pools, manage draft picks, and compare available options through a simple drag-and-drop experience.
 
-# Current Features
+## What the app does
 
-Players Library: Browse and view available players.
+- Browse and search fantasy football players
+- Build and rearrange draft picks visually
+- Save draft state in a backup area
+- Load player data from local datasets and refresh it with the included Python export workflow
 
-Drag-and-Drop Draft Area: Easily organize draft picks with a drag-and-drop interface.
+## Project structure
 
-Backup Area: Save and restore draft picks to prevent data loss.
+The Angular application lives in the DraftPlanner subdirectory:
 
-Component-Based Architecture: Designed for reusability and efficient management of UI components.
+- DraftPlanner/src/app - Angular components, routes, and services
+- DraftPlanner/public/assets/data - local player datasets in CSV and JSON format
+- DraftPlanner/scripts - Python scripts for preparing and exporting NFL data
 
-# How Player Data Works
+## Getting started
 
-### Data Source
-DraftPlanner uses the **Sleeper API** to fetch real-time NFL player data and ADP (Average Draft Position) rankings. 
+### 1. Install dependencies
 
-### Data Update
-- **On App Load**: All player data is fetched and cached when you open the app
-- **Manual Refresh**: Click the **Refresh** button to get the latest ADP rankings and stats during your draft
-- **No Limits**: Refresh as many times as you want—Sleeper's free API has no rate limits
+From the project root, install the Angular app dependencies:
 
-### Data Caching
-When app is opened, all players are loaded from the API once and stored in the component's memory.
+```bash
+cd DraftPlanner
+npm install
+```
 
-### Performance Improvements
-- **Virtual Scrolling** - Only 8-10 visible player cards are rendered at a time
-- **Change Detection** - Only updates the screen when data actually changes 
-- **Card Reuse** - Reuses existing player cards instead of recreating them
-- **Server/Client Separation** - API calls happen in the browser, not on the server
+### 2. Set up the data environment
 
-### If the API is not available
-The app automatically falls back to local **CSV data** (2024 season stats)
+The project includes a Python workflow for refreshing datasets:
 
-# Future Plans
-Player Trading: Enable in-season player trading functionality.
+```bash
+cd DraftPlanner
+npm run data:setup
+```
 
-# Technologies Used
+### 3. Run the app locally
 
-TypeScript
+```bash
+cd DraftPlanner
+npm start
+```
 
-Angular
+Then open the local Angular dev server in your browser.
 
-HTML, CSS, and modern frontend practices
+## Useful scripts
 
-![DraftPlannerDemo-ezgif com-optimize](https://github.com/user-attachments/assets/736daccb-6d13-4c18-9db9-8fb35c0c5d73)
+- npm start - start the Angular development server
+- npm run build - build the app for production
+- npm run test - run the Angular test suite
+- npm run data:refresh - create or refresh the Python environment and export the latest dataset
+
+## Data workflow
+
+Player data is stored locally in the public assets folder and can be refreshed using the Python export script. This makes it easy to work offline or test with packaged datasets.
+
+## Tech stack
+
+- Angular 19
+- TypeScript
+- SCSS
+- Python for data export and preparation
 
